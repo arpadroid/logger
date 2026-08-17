@@ -11,7 +11,7 @@
         }
     },
     "main": "./src/index.mjs",
-    "types": "./src/types.d.ts",
+    "types": "./dist/@types/types.compiled.d.ts",
     "files": [
         "src/",
         "README.md",
@@ -35,13 +35,16 @@
         "url": "https://github.com/arpadroid/logger/issues"
     },
     "scripts": {
-        "clean:install": "npm run clean && npm install",
-        "clean": "rm -rf ./dist ./node_modules package-lock.json",
-        "lint": "eslint src/**/*.{js,mjs}",
-        "prepublishOnly": "npm run test && npm run lint",
-        "test:coverage": "NODE_OPTIONS=--experimental-vm-modules jest --coverage",
-        "test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
-        "test": "NODE_OPTIONS=--experimental-vm-modules jest --coverage"
+        "build": "arpadroid-build --minify",
+        "test": "arpadroid-test --jest",
+        "test:watch": "npm test -- --watch",
+        "t": "npm test -- --slim",
+        "t:w": "npm test -- --watch",
+        "test:coverage": "npm test -- --coverage",
+        "build:types": "tsc --declaration --emitDeclarationOnly --outDir dist",
+        "clean": "arpadroid-clean",
+        "check:types": "arpadroid-check-types",
+        "initialize": "arpadroid-initialize"
     },
     "license": "MIT",
     "engines": {
@@ -52,19 +55,11 @@
         "@arpadroid/tools-iso": "file:../tools-iso"
     },
     "devDependencies": {
-        "@babel/preset-env": "^7.23.9",
-        "@eslint/js": "^10.0.1",
-        "@jest/globals": "^30.3.0",
-        "@types/jest": "^30.0.0",
-        "@types/node": "^25.1.0",
-        "babel-jest": "^30.3.0",
-        "eslint": "^10.0.3",
-        "globals": "^17.4.0",
-        "jest": "^30.3.0",
-        "prettier": "^3.8.1"
+        "@babel/preset-env": "^8.0.2",
+        "@arpadroid/module": "file:../module"
     },
     "dependencies": {
-        "chalk": "^5.3.0",
-        "figlet": "^1.11.0"
+        "chalk": "^6.0.0",
+        "figlet": "^1.11.4"
     }
 }

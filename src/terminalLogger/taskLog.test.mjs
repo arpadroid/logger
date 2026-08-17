@@ -13,7 +13,7 @@ describe('taskLog styles', () => {
     test('taskSubjectLog formats subject with prefix', () => {
         const result = taskSubjectLog('module');
         expect(result).toEqual(expect.stringContaining('module'));
-        expect(result).toEqual(expect.stringContaining('@arpadroid/'));
+        expect(result).toEqual(expect.stringContaining('$_'));
     });
 });
 
