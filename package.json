@@ -55,11 +55,11 @@
         "@arpadroid/tools-iso": "file:../tools-iso"
     },
     "devDependencies": {
-        "@babel/preset-env": "^8.0.2",
-        "@arpadroid/module": "file:../module"
+        "@arpadroid/module": "file:../module",
+        "@babel/preset-env": "^8.1.5"
     },
     "dependencies": {
-        "chalk": "^6.0.0",
-        "figlet": "^1.11.4"
+        "chalk": "^6.0.1",
+        "figlet": "^1.13.0"
     }
 }
