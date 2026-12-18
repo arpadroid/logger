@@ -76,7 +76,7 @@ export function durationLog(startTime, config = {}) {
         }
     }
 
-    return `[⏱️  - ${chalk.hex(color)(duration.toFixed(2))}s]`;
+    return `⏰:${chalk.hex(color)(duration.toFixed(2))}s`;
 }
 
 /**
@@ -87,12 +87,13 @@ export function durationLog(startTime, config = {}) {
 export function fileSizeLog(filePath) {
     let sizeStr = '';
     if (!existsSync(filePath)) {
-        sizeStr = 'Not found';
+        return '';
     } else {
         const size = statSync(filePath).size;
         sizeStr = formatBytes(size);
+        while (sizeStr.length < 7) sizeStr += ' ';
     }
-    return chalk.hex(colors.paleCyan)(`[💾 - ${sizeStr}]`);
+    return chalk.hex(colors.paleCyan)(`💾:${sizeStr.replace(' ', '').toLowerCase()}`);
 }
 
 /**
@@ -109,7 +110,7 @@ export function taskLog(text, config) {
         startTime
     } = config || {};
     const progIcon = startTime ? progressDoneIcon : progressIcon;
-    startTime && (text += ` ${durationLog(startTime, config)}`);
+    startTime && (text += `${durationLog(startTime, config)}`);
     showProgress && (text += ` ${progIcon}`);
     return chalk.hex(colors.paleCyan)(text);
 }
@@ -143,12 +144,17 @@ export function taskSubjectLog(text, config = {}) {
     icon = normalizeIcon(icon);
     const padSize = 12;
     const padding = padSize - text.length;
-    const padString = (padding > 0 && paddingSymbol.repeat(padding)) || '';
-    const opening = chalk.hex(symbolColor)('[');
-    const closing = chalk.hex(symbolColor)(']');
+    let rv = '';
+    if (text) {
+        const padString = (padding > 0 && paddingSymbol.repeat(padding)) || '';
+        const opening = chalk.hex(symbolColor)('[');
+        const closing = chalk.hex(symbolColor)(']');
+        const subjectString = `${opening}${depLog(text)}${closing}`;
+        rv += `${padString}${subjectString}${separator} `;
+    }
     const arrow = chalk.hex(symbolColor)('->');
-    const subjectString = `${opening}${depLog(text)}${closing}`;
-    return `${padString}${subjectString}${separator} ${icon}${arrow}`;
+    rv += `${icon}${arrow}`;
+    return rv;
 }
 
 /**
