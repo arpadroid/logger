@@ -76,7 +76,7 @@ export function durationLog(startTime, config = {}) {
         }
     }
 
-    return `⏰:${chalk.hex(color)(duration.toFixed(2))}s`;
+    return `⏳:${chalk.hex(color)(duration.toFixed(2))}s`;
 }
 
 /**
