@@ -65,7 +65,8 @@ export function logInfo(text) {
 /**
  * Logs a warning message.
  * @param {string} text
+ * @param {*} [payload]
  */
-export function logWarning(text) {
-    console.warn(`⚠️ ${warningLog(text)}`);
+export function logWarning(text, payload) {
+    console.warn(`⚠️ ${warningLog(text)}`, payload);
 }

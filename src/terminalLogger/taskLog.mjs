@@ -1,4 +1,3 @@
-/* eslint-disable security/detect-non-literal-fs-filename */
 /**
  * @typedef {import('../types.js').TaskLogConfigType} TaskLogConfigType
  */
@@ -85,14 +84,11 @@ export function durationLog(startTime, config = {}) {
  * @returns {string}
  */
 export function fileSizeLog(filePath) {
-    let sizeStr = '';
     if (!existsSync(filePath)) {
         return '';
-    } else {
-        const size = statSync(filePath).size;
-        sizeStr = formatBytes(size);
-        while (sizeStr.length < 7) sizeStr += ' ';
     }
+    let sizeStr = formatBytes(statSync(filePath).size);
+    while (sizeStr.length < 7) sizeStr += ' ';
     return chalk.hex(colors.paleCyan)(`💾:${sizeStr.replace(' ', '').toLowerCase()}`);
 }
 

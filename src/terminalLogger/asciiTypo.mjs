@@ -1,4 +1,3 @@
-/* eslint-disable security/detect-non-literal-fs-filename */
 /**
  * @typedef {import('../types.js').AsciiFontRecordType} AsciiFontRecordType
  * @typedef {import('../types.js').GetAsciiTextConfigType} GetAsciiTextConfigType

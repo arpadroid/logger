@@ -8,15 +8,34 @@
             "types": "./dist/@types/types.compiled.d.ts",
             "import": "./src/index.mjs",
             "default": "./src/index.mjs"
+        },
+        "./status-logs": {
+            "types": "./dist/@types/terminalLogger/statusLogs.d.mts",
+            "import": "./src/terminalLogger/statusLogs.mjs",
+            "default": "./src/terminalLogger/statusLogs.mjs"
         }
     },
     "main": "./src/index.mjs",
     "types": "./dist/@types/types.compiled.d.ts",
     "files": [
         "src/",
+        "dist/",
         "README.md",
-        "LICENSE"
+        "CHANGELOG.md",
+        "LICENSE",
+        "!src/**/*.test.js",
+        "!src/**/*.test.mjs",
+        "!src/**/*.spec.js",
+        "!src/**/*.spec.mjs",
+        "!dist/@types/**/*.test.d.ts",
+        "!dist/@types/**/*.test.d.mts",
+        "!dist/@types/**/*.test.d.ts.map",
+        "!dist/@types/**/*.test.d.mts.map"
     ],
+    "sideEffects": false,
+    "publishConfig": {
+        "access": "public"
+    },
     "description": "Terminal logging helpers with consistent styling and task-oriented output.",
     "keywords": [
         "logger",
@@ -44,6 +63,8 @@
         "build:types": "tsc --declaration --emitDeclarationOnly --outDir dist",
         "clean": "arpadroid-clean",
         "check:types": "arpadroid-check-types",
+        "lint": "arpadroid-lint src",
+        "prepublishOnly": "npm run build && npm run check:types && npm run lint && npm test",
         "initialize": "arpadroid-initialize"
     },
     "license": "MIT",
@@ -52,7 +73,7 @@
         "npm": ">=10.0.0"
     },
     "peerDependencies": {
-        "@arpadroid/tools-iso": "file:../tools-iso"
+        "@arpadroid/tools-iso": "^0.0.1"
     },
     "devDependencies": {
         "@arpadroid/module": "file:../module",
