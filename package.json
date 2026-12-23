@@ -79,7 +79,7 @@
     },
     "dependencies": {
         "chalk": "^6.0.1",
-        "@arpadroid/tools-iso": "^0.0.2",
+        "@arpadroid/tools-iso": "^0.0.3",
         "figlet": "^1.13.0"
     }
 }
