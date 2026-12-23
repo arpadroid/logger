@@ -2,8 +2,9 @@
     "author": "Andres Vaquero (@arpadroid) <web.andresvaquero@gmail.com> ",
     "name": "@arpadroid/logger",
     "type": "module",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "exports": {
+        "./arpadroid.config": "./src/arpadroid.config.js",
         ".": {
             "types": "./dist/@types/types.compiled.d.ts",
             "import": "./src/index.mjs",
@@ -72,15 +73,13 @@
         "node": ">=20.19.0",
         "npm": ">=10.0.0"
     },
-    "peerDependencies": {
-        "@arpadroid/tools-iso": "^0.0.1"
-    },
     "devDependencies": {
         "@arpadroid/module": "file:../module",
         "@babel/preset-env": "^8.1.5"
     },
     "dependencies": {
         "chalk": "^6.0.1",
+        "@arpadroid/tools-iso": "^0.0.2",
         "figlet": "^1.13.0"
     }
 }
