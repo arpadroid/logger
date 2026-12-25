@@ -2,7 +2,7 @@
     "author": "Andres Vaquero (@arpadroid) <web.andresvaquero@gmail.com> ",
     "name": "@arpadroid/logger",
     "type": "module",
-    "version": "0.0.2",
+    "version": "1.1.0",
     "exports": {
         "./arpadroid.config": "./src/arpadroid.config.js",
         ".": {
@@ -78,8 +78,8 @@
         "@babel/preset-env": "^8.1.5"
     },
     "dependencies": {
+        "@arpadroid/tools-iso": "^1.1.0",
         "chalk": "^6.0.1",
-        "@arpadroid/tools-iso": "^0.0.4",
         "figlet": "^1.13.0"
     }
 }
